@@ -28,8 +28,8 @@ If you want the stable release: <https://github.com/saya6k/ha-apps>
 
 1. Install **Memory** from the add-on store and click **Start**. The first
    start downloads the embedding model (~296 MiB), so give it a few minutes.
-2. Add the **Model Context Protocol** integration in Home Assistant with URL
-   `http://4fdf9462-memory:8099/mcp`.
+2. Under **Settings → Devices & services**, add the discovered **Model Context
+   Protocol** entry for Memory (Home Assistant 2026.12 or newer).
 3. Enable the tools for your Assist conversation agent.
 
 Ask it to remember something, then ask about it in a later conversation.

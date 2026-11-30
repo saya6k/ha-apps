@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.9.0](https://github.com/saya6k/ha-app-memory/releases/tag/v0.9.0)
+
+## What's Changed
+
+## ⚠️ Breaking changes
+
+* feat!: the MCP endpoint answers only Home Assistant (discovery token) (#24) @saya6k
+
+## New Features
+
+* feat: identify the user from the id Home Assistant sends (#23) @saya6k
+
+**Full Changelog**: https://github.com/saya6k/ha-app-memory/compare/v0.8.0...v0.9.0
+
 ## [0.8.0](https://github.com/saya6k/ha-app-memory/releases/tag/v0.8.0)
 
 ## What's Changed

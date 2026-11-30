@@ -76,20 +76,29 @@ float16).
 
 ## Connecting it to Assist
 
-The add-on announces its MCP endpoint to Home Assistant via Supervisor
-discovery on every start. Home Assistant reads an MCP server's tools when its
-entry loads and then only every 30 minutes, so on every start the add-on also
-reloads its entry (the MCP entry titled with the add-on's name): an update's
-tools reach the assistant at once. If HA does not pick it up automatically,
-add it manually with the URL printed in the log:
+This needs Home Assistant 2026.12 or newer.
 
-```text
-http://<add-on hostname>:8099/mcp
-```
+1. Start the add-on. Its log should end with
+   `Announced MCP endpoint to Home Assistant.`
+2. Go to **Settings → Devices & services**. A discovered **Model Context
+   Protocol** entry for Memory appears; add it.
+3. Attach it to your conversation agent as an MCP server, and the six tools
+   become available to the LLM.
 
-Then attach it to your conversation agent as an MCP server, and the six tools
-become available to the LLM. To keep memories per person, also add the line
-in [Each person's own memory](#each-persons-own-memory) to the agent's prompt.
+The MCP endpoint answers only Home Assistant. The add-on announces a secret
+token with its discovery, and Home Assistant sends it with every request;
+requests without it are refused (`401`). So an entry added by hand (it has no
+token) cannot call the add-on, nor can an MCP client outside Home Assistant.
+If nothing is discovered, restart the add-on to announce it again.
+
+**Upgrading from an entry added by hand:** it fails with an authentication
+error (or asks for OAuth) from this version on. Delete it, then add the
+discovered one as above, and attach that to your conversation agent again.
+
+Home Assistant reads an MCP server's tools when its entry loads and then only
+every 30 minutes, so on every start the add-on also reloads its entry (the MCP
+entry titled with the add-on's name): an update's tools reach the assistant at
+once.
 
 ## Tools
 
@@ -102,7 +111,8 @@ in [Each person's own memory](#each-persons-own-memory) to the agent's prompt.
 | `update` | Change `content` and/or `tags`; re-embeds only when content changed |
 | `delete` | Hard-delete one fact by id |
 
-Every tool takes an optional `user` — the name of the person asking. Each
+Whose memories a tool call reaches comes from Home Assistant, not from the
+model (see [Each person's own memory](#each-persons-own-memory)). Each
 `search` result has a `type`: `memory` (a fact, with `personal` saying whether
 it is the user's own), `manual` or `document` (a passage, with its `page` for a
 PDF or `section` for Markdown).
@@ -115,29 +125,18 @@ English question about the same thing, and vice versa.
 Facts and documents belong either to the household (shared) or to one person.
 A person sees the shared ones and their own, never anyone else's.
 
-Home Assistant does not tell an MCP server who is speaking, so the model passes
-it along. Add this line to your conversation agent's prompt (**Settings → Voice
-assistants → your assistant → conversation agent → Instructions**):
-
-```text
-The current user is {{ user_name }}. Pass this name as `user` to every Memory tool.
-```
-
-`{{ user_name }}` is filled in by Home Assistant with the signed-in user's name.
-The add-on matches it to a **person** (by name or by the person's id, e.g.
-`dad` for `person.dad`) that is linked to that user, so each household member
-needs a person with their login selected under **Settings → People**.
+Every tool call carries the signed-in user's id, sent by Home Assistant.
+There is nothing to set up: memories are kept per person on their own, and
+each household member only needs to be signed in to Home Assistant. The model
+cannot pick someone else, even when it names them.
 
 Things to know:
 
-- This separates people for convenience, not for security: the model is
-  trusted to pass the right name, and anyone who can talk to Assist could ask
-  it for someone else's memories by name.
-- When nobody is signed in — typically a voice satellite — `{{ user_name }}` is
-  empty and only shared memories and manuals are used; anything saved is shared.
-- An unknown name is refused with the list of known people, so the model can
-  correct itself rather than silently losing memories.
-- Facts saved before this version are shared.
+- When nobody is signed in — typically a voice satellite — there is no id, so
+  only shared memories and manuals are used; anything saved is shared.
+- Earlier versions asked for a line in the agent's prompt to pass the user's
+  name to every tool. The tools no longer take a name; remove that line.
+- Facts saved before per-person memory existed are shared.
 
 ## Manuals and documents
 
@@ -408,9 +407,11 @@ silently producing vectors that no longer match the stored ones.
   it is reached through Home Assistant's own login and nothing else. It knows
   who is using it from the proxy, and shows each person only the shared things
   and their own. It writes only inside `/share/manuals/` and `/data/users/`.
-- In Assist, who is asking comes from the model (see
-  [Each person's own memory](#each-persons-own-memory)), so separating people
-  there is a convenience, not a security boundary.
+- The MCP endpoint requires the token the add-on announces with its discovery,
+  which only Home Assistant holds. So who is asking in Assist comes from Home
+  Assistant (see [Each person's own memory](#each-persons-own-memory)), and
+  another add-on or container on the same network cannot call the tools or
+  claim to be someone else.
 - With a remote `embedding_provider`, the text of every fact, document and
   question is sent to that service. The API key is passed to the server
   process only and never logged.
