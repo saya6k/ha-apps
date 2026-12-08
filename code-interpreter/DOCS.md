@@ -86,14 +86,14 @@ the panel.
 
 | Global | What it does |
 |---|---|
-| `ha.tools()`, `ha.find(text)` | The Home Assistant tools this person may use. `tools()` lists names and one-line descriptions; `find(text)` returns the few (at most 8) that best match a task, and `find("select:a,b")` the named ones, with their full input schema. `ha.admin` and `plugins` have the same pair |
-| `ha.<domain>.<tool>(args)` | Call one, e.g. `ha.intent.HassTurnOff({name: "Kitchen light"})`; `ha.call("light__HassLightSet", args)` takes the full name. `ha.homeassistant.GetLiveContext()` returns Home Assistant's text as `result` and the same entities parsed as `entities` (`names`, `domain`, `state`, `areas`, `attributes`), so scripts filter objects instead of matching text |
+| `ha.tools()`, `ha.find(text)` | The Home Assistant tools this person may use. `tools()` lists names and one-line descriptions; `find(text)` returns the few (at most 8) that best match a task, and `find("select:a,b")` the named ones, with their full input schema. `find` matches words, not meaning, so a query in the language of the tool descriptions (mostly English) finds more. `ha.admin` and `plugins` have the same pair |
+| `ha.<domain>.<tool>(args)` | Call one, e.g. `ha.intent.HassTurnOff({name: "Kitchen light"})`; `ha.call("light__HassLightSet", args)` takes the full name. `ha.homeassistant.GetLiveContext()` returns Home Assistant's text as `result` and the same entities parsed as `entities` (`names`, `domain`, `state`, `areas`, `attributes`), so scripts filter objects instead of matching text. `names` and `areas` are comma-separated strings, as Home Assistant writes them |
 | `ha.admin` | Administrators only: read-only Home Assistant tools (see below) |
 | `ha.admin.hab(argv, {stdin})` | Administrators only: the Home Assistant Builder CLI, for example `["automation", "get", "night"]`; changes need `hab_allow` (see [Editing with hab](#editing-with-hab)) |
 | `` $`cmd ${x}` `` | Run `sh -c` in `/sandbox`; values are quoted. `.text()`, `.lines()`, `.json()`, `.nothrow()`, `.timeout(ms)`; a failing command throws `ShellError` |
 | `file(p)`, `write(p, s)` | Read (`.text()`, `.json()`, `.lines()`, `.exists()`) and write files; relative paths are under `/sandbox` |
 | `share.list(dir)`, `share.import(path, dest)`, `share.export(path)` | Home Assistant's `/share` (see [Files and /share](#files-and-share)) |
-| `plugins.<server>.<tool>(args)` | MCP servers Home Assistant connects to, if the app allows this person any (see [Plugins](#plugins)); `plugins.tools()` and `plugins.find(text)` as above, `plugins.call(name, args)` takes a full name. Undefined otherwise |
+| `plugins.<server>.<tool>(args)` | MCP servers Home Assistant connects to, if the app allows this person any (see [Plugins](#plugins)); `plugins.tools()` and `plugins.find(text)` as above, `plugins.call(name, args)` takes a full name. A tool named without a server prefix is `plugins.<tool>(args)`, for example `plugins.search_web({query})`. A tool several servers offer (`llm__GetDateTime`) is listed once. Undefined otherwise |
 | `skills.list()`, `skills.find(text)`, `skills.<name>()` | The speaker's skills (see [Skills](#skills)): all of them, the few that best match a request, or one guide (`{guide}`) |
 | `skills.save(name, {description, guide})`, `skills.delete(name)` | Save, replace or delete one of the speaker's guides, in force at once |
 | `skills.request(text)` | Have the AI Task write a guide for the speaker in the background |
@@ -121,7 +121,7 @@ only asks the app to make a call.
 
 | Who is speaking | `ha.*` | `ha.admin` |
 |---|---|---|
-| An administrator | Assist API: the entities exposed to Assist, like the Assist conversation agent | The **read-only** tools of the Home Assistant API: logs, history and statistics, automation traces, configuration (automations, scripts, scenes, areas, devices, config entries), repairs, templates |
+| An administrator | Assist API: the entities exposed to Assist, like the Assist conversation agent | The **read-only** tools of the Home Assistant API: logs, automation traces, configuration (automations, scripts, scenes, blueprints, areas, devices, config entries), search, repairs, templates, system health. There is no history or statistics tool |
 | Anyone else, or no user (a voice satellite, a client outside Home Assistant) | Assist API | Not defined |
 
 - Who is speaking comes from Home Assistant: it tells servers found through
@@ -130,8 +130,8 @@ only asks the app to make a call.
   (Supervisor, other apps) never count, so a command relayed by another app
   is treated as non-admin.
 - `ha.admin` cannot change anything: `call_action`, configuration changes,
-  repairs and energy settings are left out. Templates and history are not
-  limited to exposed entities, and logs can contain secrets: whatever a
+  repairs and energy settings are left out. Templates are not limited to
+  exposed entities, and logs can contain secrets: whatever a
   script reads can reach the conversation agent (and, for a cloud agent, its
   provider).
 - What the Assist API may do follows your Home Assistant settings: exposed
