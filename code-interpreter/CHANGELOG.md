@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.16.3](https://github.com/saya6k/ha-app-code-interpreter/releases/tag/v0.16.3)
+
+## What's Changed
+
+## Bug Fixes
+
+* fix: a second conversation is not refused as nested; find prefers focused names (#34) @saya6k
+
+**Full Changelog**: https://github.com/saya6k/ha-app-code-interpreter/compare/v0.16.2...v0.16.3
+
 ## [0.16.2](https://github.com/saya6k/ha-app-code-interpreter/releases/tag/v0.16.2)
 
 ## What's Changed

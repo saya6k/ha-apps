@@ -1,6 +1,6 @@
 ---
 name: Code Interpreter
-version: 0.16.2
+version: 0.16.3
 image: ghcr.io/saya6k/app-code-interpreter
 slug: code-interpreter
 description: >-
