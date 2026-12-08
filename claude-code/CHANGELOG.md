@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.6.1](https://github.com/saya6k/ha-app-claude-code/releases/tag/v0.6.1)
+
+## What's Changed
+
+## Maintenance
+
+* chore: bump claude-code 2.1.330 → 2.1.337, hab 1.10.0 → 1.12.0 (#19) @[github-actions[bot]](https://github.com/apps/github-actions)
+* ci: autolabel on pull_request, not pull_request_target (#18) @saya6k
+
+**Full Changelog**: https://github.com/saya6k/ha-app-claude-code/compare/v0.6.0...v0.6.1
+
 ## [0.6.0](https://github.com/saya6k/ha-app-claude-code/releases/tag/v0.6.0)
 
 ## What's Changed
