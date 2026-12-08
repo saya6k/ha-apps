@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.16.1](https://github.com/saya6k/ha-app-code-interpreter/releases/tag/v0.16.1)
+
+## What's Changed
+
+## Bug Fixes
+
+* fix: agents find and call tools more reliably (#32) @saya6k
+
+## Maintenance
+
+* ci: autolabel on pull_request, not pull_request_target (#31) @saya6k
+
+**Full Changelog**: https://github.com/saya6k/ha-app-code-interpreter/compare/v0.16.0...v0.16.1
+
 ## [0.16.0](https://github.com/saya6k/ha-app-code-interpreter/releases/tag/v0.16.0)
 
 ## What's Changed
