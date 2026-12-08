@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.16.2](https://github.com/saya6k/ha-app-code-interpreter/releases/tag/v0.16.2)
+
+## What's Changed
+
+## Bug Fixes
+
+* fix: a tool that refuses its arguments is a tool error, not unreachable (#33) @saya6k
+
+**Full Changelog**: https://github.com/saya6k/ha-app-code-interpreter/compare/v0.16.1...v0.16.2
+
 ## [0.16.1](https://github.com/saya6k/ha-app-code-interpreter/releases/tag/v0.16.1)
 
 ## What's Changed
