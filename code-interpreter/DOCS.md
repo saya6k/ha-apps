@@ -138,8 +138,11 @@ only asks the app to make a call.
   entities, and the MCP Server integration's own **read-only** option.
 - A script may make **50** Home Assistant calls per run. A `run_code` that
   arrives while the same user's Home Assistant call is still running (a
-  script or tool that asks the conversation agent again) is refused as
-  `nested_call`.
+  script or tool that asks the conversation agent again) waits up to 5 s for
+  it to end and is then refused as `nested_call`. Home Assistant tells the
+  app only who is speaking, so the same person's second conversation at that
+  moment looks the same. Tools that declare themselves read-only never
+  count: they run no action.
 - Sessions belong to the person who started them: another user's
   `session_id` is `session_not_found`.
 - Home Assistant does not pass on which satellite heard a command, so
@@ -461,7 +464,9 @@ record also shows as a one-line `[audit]` summary in the app log.
   Assistant and no `hab_allow` rule matches it, or it is one no rule can
   allow; the message says which.
 - **`nested_call`:** a Home Assistant tool called by a script asked the
-  conversation agent again. Avoid exposing such scripts to Assist.
+  conversation agent again. Avoid exposing such scripts to Assist. It also
+  happens when the same person talks in two conversations at once and one
+  waits more than 5 s on a slow tool; trying again afterwards works.
 - **`Timeout when calling tool`:** the call ran into Home Assistant's 30 s
   limit. Ask for shorter steps.
 - **`KernelDied`:** the REPL process ended (out of memory, a native crash).
