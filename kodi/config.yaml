@@ -1,0 +1,71 @@
+---
+name: Kodi
+version: 0.1.0
+image: ghcr.io/saya6k/app-kodi
+slug: kodi
+description: >-
+  Experimental Kodi media center for Home Assistant OS on Raspberry Pi 5:
+  HDMI KMS/GBM output, HDMI-CEC remote, HDMI audio and HEVC hardware decoding.
+url: https://github.com/saya6k/ha-app-kodi
+stage: experimental
+arch:
+  - aarch64
+machine:
+  - raspberrypi5-64
+init: false
+# Kodi needs time to stop cleanly and flush its databases.
+timeout: 30
+host_network: true
+udev: true
+# Only to release the HDMI card from HA's PulseAudio; Kodi itself uses ALSA
+# directly for passthrough (SPEC §7.3).
+audio: true
+# DRM, V4L2, media and CEC devices.
+video: true
+# HDMI audio, the buffer heap for HEVC decoding, and input devices. Supervisor
+# skips paths that do not exist and grants them when they are plugged in.
+devices:
+  - /dev/snd/controlC0
+  - /dev/snd/controlC1
+  - /dev/snd/pcmC0D0p
+  - /dev/snd/pcmC1D0p
+  - /dev/snd/timer
+  - /dev/dma_heap/system
+  - /dev/input/event0
+  - /dev/input/event1
+  - /dev/input/event2
+  - /dev/input/event3
+  - /dev/input/event4
+  - /dev/input/event5
+  - /dev/input/event6
+  - /dev/input/event7
+  - /dev/input/event8
+  - /dev/input/event9
+  - /dev/input/event10
+  - /dev/input/event11
+  - /dev/input/event12
+  - /dev/input/event13
+  - /dev/input/event14
+  - /dev/input/event15
+# String form: "- media: rw" parses as a dict without `type`, which Supervisor
+# silently skips.
+map:
+  - media:rw
+  - share:rw
+# Regenerable data; thumbnails alone can reach several GB.
+backup_exclude:
+  - "*/userdata/Thumbnails"
+  - "*/.kodi/temp"
+  - "*/addons/packages"
+options:
+  audio_device: ""
+  webserver: false
+  webserver_port: 8080
+  webserver_password: ""
+  log_level: info
+schema:
+  audio_device: str?
+  webserver: bool
+  webserver_port: int(1,65535)
+  webserver_password: password?
+  log_level: list(debug|info)

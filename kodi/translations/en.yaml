@@ -1,0 +1,26 @@
+---
+configuration:
+  audio_device:
+    name: ALSA audio device
+    description: >-
+      ALSA output device for Kodi, e.g. hdmi:CARD=vc4hdmi0,DEV=0. Leave empty
+      to auto-detect the connected HDMI output.
+  webserver:
+    name: Kodi web server
+    description: >-
+      Enable Kodi's HTTP/JSON-RPC server for LAN remote control and the Home
+      Assistant Kodi integration. Requires a web server password.
+  webserver_port:
+    name: Kodi web server port
+    description: >-
+      Port for Kodi's HTTP/JSON-RPC server (default 8080).
+  webserver_password:
+    name: Kodi web server password
+    description: >-
+      Required when the web server is enabled (username: kodi). Sent over
+      plain HTTP; do not reuse another password. Anyone with this password
+      can control Kodi and install add-ons.
+  log_level:
+    name: Log level
+    description: >-
+      Application log verbosity (info or debug).
