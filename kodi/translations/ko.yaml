@@ -1,0 +1,26 @@
+---
+configuration:
+  audio_device:
+    name: ALSA 오디오 장치
+    description: >-
+      Kodi 오디오 출력 ALSA 장치(예: hdmi:CARD=vc4hdmi0,DEV=0). 비우면 연결된
+      HDMI 출력을 자동 감지합니다.
+  webserver:
+    name: Kodi 웹 서버
+    description: >-
+      LAN 원격 제어와 Home Assistant Kodi 통합을 위한 Kodi HTTP/JSON-RPC 서버를
+      켭니다. 웹 서버 비밀번호가 필요합니다.
+  webserver_port:
+    name: Kodi 웹 서버 포트
+    description: >-
+      Kodi HTTP/JSON-RPC 서버 포트 (기본 8080).
+  webserver_password:
+    name: Kodi 웹 서버 비밀번호
+    description: >-
+      웹 서버를 켤 때 필수입니다(사용자명: kodi). 평문 HTTP로 전송되므로 다른
+      곳에 쓰는 비밀번호를 재사용하지 마세요. 이 비밀번호를 아는 사람은 Kodi를
+      조작하고 애드온을 설치할 수 있습니다.
+  log_level:
+    name: 로그 수준
+    description: >-
+      앱 로그 상세 수준 (info 또는 debug).
