@@ -58,6 +58,10 @@
   - changed-files:
       - any-glob-to-any-file: "playwright/**"
 
+"addon:kodi":
+  - changed-files:
+      - any-glob-to-any-file: "kodi/**"
+
 "addon:embedding":
   - changed-files:
       - any-glob-to-any-file: "embedding/**"
