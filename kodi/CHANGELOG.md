@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.0](https://github.com/saya6k/ha-app-kodi/releases/tag/v0.2.0)
+
+**Back up the app before updating.** The first start moves Kodi's settings to `/app_configs/<repository>_kodi`; going back to 0.1.0 needs a backup from before the update.
+
+- Backups now hold the settings and the library, but not the add-ons and skins themselves: install those again after a restore.
+- The settings folder holds passwords in plain text and can be opened through apps such as Samba.
+
+## What's Changed
+
+## New Features
+
+* feat(kodi): keep the settings in app_config and add-ons out of the backup (#1) @saya6k
+
+**Full Changelog**: https://github.com/saya6k/ha-app-kodi/compare/v0.1.0...v0.2.0
+
 ## [0.1.0](https://github.com/saya6k/ha-app-kodi/releases/tag/v0.1.0)
 
 First release: Kodi 21.3 on the HDMI output of a Raspberry Pi 5 running Home Assistant OS. Experimental.
