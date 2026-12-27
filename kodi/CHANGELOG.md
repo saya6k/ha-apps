@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.2.1](https://github.com/saya6k/ha-app-kodi/releases/tag/v0.2.1)
+
+## What's Changed
+
+## Bug Fixes
+
+* fix(kodi): add a font with Korean characters for subtitles (#3) @saya6k
+
+## Maintenance
+
+* ci: autolabel on pull_request instead of pull_request_target (#2) @saya6k
+
+**Full Changelog**: https://github.com/saya6k/ha-app-kodi/compare/v0.2.0...v0.2.1
+
 ## [0.2.0](https://github.com/saya6k/ha-app-kodi/releases/tag/v0.2.0)
 
 **Back up the app before updating.** The first start moves Kodi's settings to `/app_configs/<repository>_kodi`; going back to 0.1.0 needs a backup from before the update.
