@@ -28,6 +28,7 @@ body:
         - playwright
         - kodi
         - embedding
+        - argon1v5
         - repository tooling (CI / docs / labels)
     validations:
       required: true

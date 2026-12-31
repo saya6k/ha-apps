@@ -89,6 +89,7 @@ super-linter-output/
 !/playwright/
 !/kodi/
 !/embedding/
+!/argon1v5/
 # Local pre-implementation design docs — not shipped, not tracked.
 **/SPEC.md
 **/specs/
