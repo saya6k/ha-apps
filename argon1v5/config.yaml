@@ -1,0 +1,62 @@
+---
+name: Argon ONE V5
+version: 0.1.0
+image: ghcr.io/saya6k/app-argon1v5
+slug: argon1v5
+description: >-
+  Argon ONE V5 case support for Home Assistant OS on Raspberry Pi 5: OLED
+  status pages, Argon Industria UPS monitoring (NUT server and low-battery
+  shutdown), and Zigbee/Thread/BLE firmware flashing for the Industria Zigbee
+  module.
+url: https://github.com/saya6k/ha-app-argon1v5
+stage: experimental
+arch:
+  - aarch64
+machine:
+  - raspberrypi5-64
+init: false
+ingress: true
+panel_icon: mdi:chip
+panel_title: Argon ONE V5
+# Host IP address and hostname for the OLED; admin role for /host/shutdown on
+# critical UPS battery.
+hassio_api: true
+hassio_role: admin
+# USB serial port of the Zigbee module and UPS.
+uart: true
+ports:
+  3493/tcp: null
+ports_description:
+  3493/tcp: Network UPS Tools (NUT) server (optional external access)
+# OLED. Supervisor skips the path until I2C is enabled on the host (DOCS.md).
+devices:
+  - /dev/i2c-1
+  # Case button.
+  - /dev/input/by-path/platform-pwr_button-event
+options:
+  oled: true
+  oled_pages:
+    - clock
+    - system
+    - storage
+    - network
+  oled_page_seconds: 10
+  oled_off_seconds: 120
+  oled_contrast: 128
+  ups: false
+  ups_port: /dev/ttyACM0
+  ups_shutdown_percent: 5
+  ups_shutdown_delay: 60
+  ups_auto_meter_reset: true
+schema:
+  oled: bool
+  oled_pages:
+    - list(clock|system|storage|network|ups)
+  oled_page_seconds: int(2,3600)
+  oled_off_seconds: int(0,86400)
+  oled_contrast: int(0,255)
+  ups: bool
+  ups_port: str
+  ups_shutdown_percent: int(0,95)
+  ups_shutdown_delay: int(0,600)
+  ups_auto_meter_reset: bool

@@ -1,0 +1,32 @@
+---
+configuration:
+  oled:
+    name: OLED display
+    description: Show status pages on the OLED. Needs I2C to be enabled on the host.
+  oled_pages:
+    name: OLED pages
+    description: Pages to show, in order (clock, system, storage, network, ups).
+  oled_page_seconds:
+    name: Seconds per page
+    description: How long each page stays on the display.
+  oled_off_seconds:
+    name: Turn off after (seconds)
+    description: Turns the OLED off to prevent burn-in. A short press of the power button turns it on again. 0 keeps it on.
+  oled_contrast:
+    name: OLED brightness
+    description: From 0 (dimmest) to 255 (brightest).
+  ups:
+    name: Enable UPS monitoring
+    description: Connect to the Argon Industria UPS serial port, serve status over NUT (port 3493), and enable low-battery shutdown.
+  ups_port:
+    name: UPS serial port
+    description: Serial device path for the UPS (typically /dev/ttyACM0). Keep UPS disabled if another radio uses this port.
+  ups_shutdown_percent:
+    name: Low-battery shutdown threshold (%)
+    description: Shut down the host when discharging at or below this battery percentage. Set to 0 to disable automatic shutdown.
+  ups_shutdown_delay:
+    name: Shutdown delay (seconds)
+    description: Seconds to wait after hitting the low-battery threshold before shutting down. Cancelled if AC power returns.
+  ups_auto_meter_reset:
+    name: Automatic battery meter reset
+    description: Reset the UPS battery fuel gauge every 30 days, matching Argon40's official script.
