@@ -1,0 +1,32 @@
+---
+configuration:
+  oled:
+    name: OLED 디스플레이
+    description: OLED에 상태 화면을 표시합니다. 호스트에서 I2C가 켜져 있어야 합니다.
+  oled_pages:
+    name: OLED 화면
+    description: 표시할 화면과 순서입니다 (clock, system, storage, network, ups).
+  oled_page_seconds:
+    name: 화면당 표시 시간(초)
+    description: 각 화면을 표시하는 시간입니다.
+  oled_off_seconds:
+    name: 자동으로 끄기(초)
+    description: 번인을 막기 위해 OLED를 끕니다. 전원 버튼을 짧게 누르면 다시 켜집니다. 0이면 계속 켜 둡니다.
+  oled_contrast:
+    name: OLED 밝기
+    description: 0(가장 어두움)부터 255(가장 밝음)까지입니다.
+  ups:
+    name: UPS 모니터링 사용
+    description: Argon Industria UPS 시리얼 포트에 연결하여 NUT 서버(포트 3493)로 상태를 노출하고 저배터리 자동 종료를 활성화합니다.
+  ups_port:
+    name: UPS 시리얼 포트
+    description: UPS가 연결된 시리얼 장치 경로입니다 (보통 /dev/ttyACM0). 다른 동글이 이 포트를 쓴다면 UPS 기능을 끄거나 경로를 확인하세요.
+  ups_shutdown_percent:
+    name: 저배터리 자동 종료 기준(%)
+    description: 배터리 방전 중 잔량이 이 수치 이하가 되면 호스트를 종료합니다. 0이면 자동 종료를 끕니다.
+  ups_shutdown_delay:
+    name: 자동 종료 대기 시간(초)
+    description: 저배터리 기준에 도달한 뒤 종료까지 대기하는 시간입니다. 그 사이에 전원이 복구되면 취소됩니다.
+  ups_auto_meter_reset:
+    name: 배터리 미터 자동 리셋
+    description: Argon40 공식 스크립트와 동일하게 30일마다 UPS 배터리 잔량 게이지를 리셋합니다.
